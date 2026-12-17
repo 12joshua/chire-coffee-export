@@ -1,0 +1,11 @@
+{
+  "name": "chire-coffee-export",
+  "private": true,
+  "description": "Chire Coffee Export website — static pages + small gallery admin API",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

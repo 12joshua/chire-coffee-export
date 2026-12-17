@@ -531,7 +531,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .approach__photo::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 80% at 50% 50%, rgba(51, 36, 27, .55), var(--espresso) 92%); }
 
 /* gallery */
-.gallery { background: var(--parchment); color: var(--ink); }
+.gallery { background: #fff; color: var(--ink); }
 .g-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(120px, 13vw, 170px); grid-auto-flow: dense; gap: 14px; }
 .g-item { position: relative; overflow: hidden; border-radius: 6px; background: var(--roast); display: block; }
 .g-l { grid-column: span 2; grid-row: span 2; }
@@ -567,6 +567,90 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .lightbox__prev { left: 20px; top: 50%; translate: 0 -50%; }
 .lightbox__next { right: 20px; top: 50%; translate: 0 -50%; }
 @keyframes lbIn { from { opacity: 0; } to { opacity: 1; } }
+.lightbox video { max-width: min(92vw, 1280px); max-height: 82vh; border-radius: 4px; background: #000; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .8); }
+.lightbox img[hidden], .lightbox video[hidden] { display: none; }
+
+/* home gallery: video tile + more */
+.g-video video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s var(--ease); }
+.g-item:hover video { transform: scale(1.06); }
+.g-play {
+  position: absolute; top: 14px; right: 14px; z-index: 1; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(36, 24, 18, .45); border: 1px solid rgba(226, 195, 143, .6);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .3s, transform .4s var(--ease);
+}
+.g-play svg { width: 18px; height: 18px; fill: var(--gold-2); margin-left: 2px; }
+.g-item:hover .g-play { background: var(--gold); transform: scale(1.08); }
+.g-item:hover .g-play svg { fill: var(--on-gold); }
+.g-more { display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 48px; }
+.g-more__count { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--gold-deep); }
+.btn--dark { background: var(--espresso); color: var(--cream); box-shadow: 0 14px 34px -16px rgba(51, 36, 27, .8); }
+.btn--dark:hover { background: var(--roast-2); transform: translateY(-2px); }
+
+/* full gallery view — a client-side "page" (no reload) */
+.gview {
+  position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; color: var(--ink); padding-bottom: 80px;
+  opacity: 0; transform: translateY(24px); transition: opacity .45s var(--ease), transform .55s var(--ease);
+}
+.gview[hidden] { display: none; }
+.gview.is-open { opacity: 1; transform: none; }
+.gview__bar {
+  position: sticky; top: 0; z-index: 2; padding: 14px 0;
+  background: rgba(255, 255, 255, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(30, 24, 20, .08);
+}
+.gview__barin { display: flex; align-items: center; gap: 18px; }
+.gview__back {
+  display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px;
+  border: 1px solid rgba(30, 24, 20, .18); font: 600 14px/1 var(--sans); letter-spacing: .04em; color: var(--ink);
+  transition: border-color .3s, color .3s;
+}
+.gview__back svg { width: 16px; height: 16px; transform: rotate(-135deg); }
+.gview__back:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
+.gview__mark { width: 40px; height: 40px; }
+.gview__filters { margin-left: auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.gview__filters::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; padding: 10px 18px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: 600 13px/1 var(--sans); letter-spacing: .03em; color: var(--ink-soft);
+  background: transparent; border: 1px solid rgba(30, 24, 20, .14); transition: all .3s;
+}
+.chip:hover { color: var(--gold-deep); border-color: var(--gold); }
+.chip.is-on { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+.gview__head { padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(28px, 4vw, 48px); }
+.gview__head .kicker { color: var(--gold-deep); }
+.gview__head .title { margin-bottom: 18px; }
+.gview__head .title { color: var(--ink); }
+.gview__head .title em { color: var(--gold-deep); }
+.gview__txt { max-width: 560px; color: var(--ink-soft); font-size: 17px; line-height: 1.7; }
+.gview__grid { columns: 4 260px; column-gap: 14px; }
+.gv-item {
+  position: relative; display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 0; cursor: zoom-in; text-align: left; font: inherit;
+  break-inside: avoid; overflow: hidden; border-radius: 6px; background: #efe9df;
+  opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.gv-item.is-in { opacity: 1; transform: none; }
+.gv-item[hidden] { display: none; }
+.gv-item img { display: block; width: 100%; height: auto; transition: transform 1.1s var(--ease); }
+.gv-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(24, 16, 11, .75), transparent 45%); opacity: 0; transition: opacity .5s; }
+.gv-item .g-cap { opacity: 0; }
+.gv-item:hover img { transform: scale(1.05); }
+.gv-item:hover::after, .gv-item:focus-visible::after { opacity: 1; }
+.gv-item:hover .g-cap, .gv-item:focus-visible .g-cap { opacity: 1; transform: none; }
+.gv-item .g-play { background: rgba(24, 16, 11, .62); top: 50%; left: 50%; right: auto; width: 64px; height: 64px; translate: -50% -50%; }
+.gv-item .g-play svg { width: 24px; height: 24px; }
+.gview__foot { display: flex; justify-content: center; padding-top: 40px; }
+body.is-locked { overflow: hidden; }
+@media (max-width: 860px) {
+  .gview__grid { columns: 2; column-gap: 10px; }
+  .gv-item { margin-bottom: 10px; }
+  .gv-item::after, .gv-item .g-cap { opacity: 1; }
+  .gv-item .g-cap { font-size: 17px; left: 12px; bottom: 10px; }
+  .gview__barin { flex-wrap: wrap; gap: 12px; }
+  .gview__filters { order: 3; width: 100%; margin-left: 0; }
+  .gview__mark { margin-left: auto; }
+  .g-more { flex-direction: column; gap: 14px; }
+}
 
 /* =========================================================
    Live / glow effects

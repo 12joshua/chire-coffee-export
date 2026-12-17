@@ -6,3 +6,6 @@
 .DS_Store
 Thumbs.db
 node_modules/
+
+# original gallery uploads (92 MB) — optimized copies live in assets/media/
+assets/gallery/

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gallery admin — Chire Coffee Export</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --espresso: #33241b; --roast: #3e2d22; --cream: #f4eee4; --parchment: #ebe2d3;
+      --gold: #c9a36a; --gold-deep: #9c7a45; --ink: #1e1814; --ink-soft: #5d5148; --line: rgba(30, 24, 20, .1);
+      --red: #b0412e; --serif: "Cormorant Garamond", Georgia, serif; --sans: "Manrope", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body { font: 15px/1.6 var(--sans); color: var(--ink); background: #faf8f5; min-height: 100vh; }
+    button, input, select { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.1; }
+    h1 em, h2 em { color: var(--gold-deep); }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+      border: 1px solid transparent; cursor: pointer; font-weight: 600; font-size: 14px; letter-spacing: .02em; transition: background .25s, color .25s, border-color .25s, opacity .25s; }
+    .btn:disabled { opacity: .5; cursor: default; }
+    .btn--dark { background: var(--espresso); color: var(--cream); }
+    .btn--dark:hover:not(:disabled) { background: var(--roast); }
+    .btn--line { border-color: var(--line); background: #fff; }
+    .btn--line:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-deep); }
+    .btn--danger { background: #fff; color: var(--red); border-color: rgba(176, 65, 46, .3); padding: 8px 14px; font-size: 13px; }
+    .btn--danger:hover:not(:disabled) { background: var(--red); color: #fff; }
+    .btn--sm { padding: 8px 14px; font-size: 13px; }
+
+    /* login */
+    .login { min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(80% 60% at 70% 0%, rgba(201, 163, 106, .25), transparent 60%), var(--espresso); }
+    .login form { width: min(400px, 100%); background: #fff; border-radius: 14px; padding: 36px 32px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); }
+    .login img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+    .login h1 { text-align: center; font-size: 32px; margin-bottom: 4px; }
+    .login p.sub { text-align: center; color: var(--ink-soft); margin-bottom: 24px; font-size: 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+    .input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin-bottom: 16px; }
+    .input:focus { outline: 2px solid rgba(201, 163, 106, .5); border-color: var(--gold); }
+    .err { color: var(--red); font-size: 14px; min-height: 22px; margin-bottom: 8px; }
+    .login .btn { width: 100%; }
+
+    /* dashboard */
+    .bar { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .bar .wrap { display: flex; align-items: center; gap: 14px; height: 68px; }
+    .bar img { width: 40px; height: 40px; }
+    .bar strong { font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .bar .sp { flex: 1; }
+    .bar a { color: var(--ink-soft); font-size: 14px; text-decoration: none; }
+    .bar a:hover { color: var(--gold-deep); }
+    section { padding: 40px 0 10px; }
+    section h2 { font-size: 34px; margin-bottom: 6px; }
+    .hint { color: var(--ink-soft); font-size: 14px; margin-bottom: 20px; }
+
+    .drop { border: 2px dashed rgba(156, 122, 69, .45); border-radius: 14px; background: #fff; padding: 34px 20px; text-align: center; cursor: pointer; transition: background .2s, border-color .2s; }
+    .drop:hover, .drop.is-over { background: #fdf8ef; border-color: var(--gold); }
+    .drop strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .drop span { color: var(--ink-soft); font-size: 14px; }
+
+    .queue { display: grid; gap: 12px; margin-top: 18px; }
+    .q { display: grid; grid-template-columns: 84px 1fr 180px auto; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+    .q img { width: 84px; height: 64px; object-fit: cover; border-radius: 6px; background: var(--parchment); }
+    .q .input { margin: 0; }
+    .q .st { font-size: 13px; color: var(--ink-soft); min-width: 90px; text-align: right; }
+    .q .st.ok { color: #3c7a3a; } .q .st.bad { color: var(--red); }
+    .q-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+
+    .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding-bottom: 60px; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .card .ph { position: relative; aspect-ratio: 4 / 3; background: var(--parchment); }
+    .card .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card .tag { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, .92); }
+    .card .tag.new { background: var(--gold); color: var(--ink); }
+    .card .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card .cap { font-family: var(--serif); font-size: 18px; line-height: 1.2; }
+    .card .meta { font-size: 12px; color: var(--ink-soft); text-transform: capitalize; }
+    .card .row { margin-top: auto; display: flex; justify-content: flex-end; }
+    .card.is-hidden .ph img { opacity: .3; filter: grayscale(1); }
+    .card.is-hidden .tag { background: var(--ink); color: #fff; }
+    .chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 13px; font-weight: 600; }
+    .chip.on { background: var(--espresso); color: var(--cream); border-color: var(--espresso); }
+    .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--espresso); color: var(--cream); padding: 12px 20px; border-radius: 999px; font-size: 14px; box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6); z-index: 9; }
+    @media (max-width: 700px) {
+      .q { grid-template-columns: 64px 1fr; }
+      .q img { width: 64px; height: 56px; }
+      .q select, .q .st { grid-column: 2; text-align: left; }
+      .bar a.site { display: none; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login" id="loginView" hidden>
+    <form id="loginForm" autocomplete="on">
+      <img src="assets/favicon.svg" alt="Chire Coffee Export">
+      <h1>Gallery <em>admin</em></h1>
+      <p class="sub">Sign in to add or remove gallery photos.</p>
+      <label for="u">Username</label>
+      <input class="input" id="u" name="username" autocomplete="username" required>
+      <label for="p">Password</label>
+      <input class="input" id="p" name="password" type="password" autocomplete="current-password" required>
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn btn--dark" type="submit">Sign in</button>
+    </form>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="appView" hidden>
+    <header class="bar">
+      <div class="wrap">
+        <img src="assets/favicon.svg" alt="">
+        <strong>Gallery admin</strong>
+        <span class="sp"></span>
+        <a class="site" href="/#/gallery" target="_blank" rel="noopener">View live gallery ↗</a>
+        <button class="btn btn--line btn--sm" id="logout" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section>
+        <h2>Add <em>photos</em></h2>
+        <p class="hint">Photos are resized and compressed in your browser before upload. JPG, PNG or WebP. Newly added photos show first in the gallery.</p>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose photos to upload">
+          <strong>Click to choose photos</strong>
+          <span>or drag &amp; drop them here</span>
+        </div>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" multiple hidden>
+        <div class="queue" id="queue"></div>
+        <div class="q-actions" id="qActions" hidden>
+          <button class="btn btn--line" id="qClear" type="button">Clear</button>
+          <button class="btn btn--dark" id="qUpload" type="button">Upload all</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Gallery <em>photos</em></h2>
+        <p class="hint">Delete removes a photo from the website. Built-in photos can be brought back with Restore. Changes can take up to 2 minutes to show on the public site.</p>
+        <div class="tabs" id="tabs">
+          <button class="chip on" data-f="all" type="button">All</button>
+          <button class="chip" data-f="new" type="button">Added here</button>
+          <button class="chip" data-f="builtin" type="button">Built-in</button>
+          <button class="chip" data-f="hidden" type="button">Removed</button>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <p class="toast" id="toast" hidden></p>
+
+  <script src="js/gallery-data.js?v=4"></script>
+  <script>
+  (function () {
+    "use strict";
+    var $ = function (s) { return document.querySelector(s); };
+    var BUILTIN = window.CHIRE_GALLERY || [];
+    var CATS = { harvest: "Harvest", process: "Drying & processing" };
+    var state = { uploads: [], hidden: [] }, filter = "all";
+
+    var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var toastT;
+    var toast = function (msg) { var t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200); };
+
+    var api = function (method, url, body) {
+      return fetch(url, {
+        method: method, credentials: "same-origin",
+        headers: body ? { "Content-Type": "application/json" } : {},
+        body: body ? JSON.stringify(body) : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.status === 401 && url !== "/api/login") { showLogin(); throw new Error("Please sign in again."); }
+          if (!r.ok) throw new Error(d.error || ("Request failed (" + r.status + ")"));
+          return d;
+        });
+      });
+    };
+
+    // ---------- views ----------
+    function showLogin() { $("#appView").hidden = true; $("#loginView").hidden = false; setTimeout(function () { $("#u").focus(); }, 50); }
+    function showApp() { $("#loginView").hidden = true; $("#appView").hidden = false; }
+
+    function refresh() {
+      return api("GET", "/api/admin").then(function (d) { state = d; showApp(); render(); });
+    }
+
+    $("#loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = e.target.querySelector("button"); btn.disabled = true; $("#loginErr").textContent = "";
+      api("POST", "/api/login", { user: $("#u").value.trim(), pass: $("#p").value })
+        .then(function () { $("#p").value = ""; return refresh(); })
+        .catch(function (err) { $("#loginErr").textContent = err.message; })
+        .then(function () { btn.disabled = false; });
+    });
+    $("#logout").addEventListener("click", function () {
+      api("POST", "/api/logout").catch(function () {}).then(showLogin);
+    });
+
+    // ---------- gallery list ----------
+    function render() {
+      var hidden = {}; state.hidden.forEach(function (k) { hidden[k] = 1; });
+      var cards = [];
+      state.uploads.forEach(function (u) { cards.push({ kind: "new", id: u.id, img: u.sm, cap: u.cap, cat: u.cat }); });
+      BUILTIN.forEach(function (g) {
+        var isVid = g[0] === "video";
+        cards.push({ kind: hidden[g[1]] ? "hidden" : "builtin", key: g[1], img: isVid ? g[6] : g[0], cap: g[4], cat: isVid ? "film" : g[5] });
+      });
+      var shown = cards.filter(function (c) { return filter === "all" || c.kind === filter; });
+      $("#grid").innerHTML = shown.length ? shown.map(function (c) {
+        var tag = c.kind === "new" ? '<span class="tag new">Added</span>' : c.kind === "hidden" ? '<span class="tag">Removed</span>' : '<span class="tag">Built-in</span>';
+        var btn = c.kind === "hidden"
+          ? '<button class="btn btn--line btn--sm" data-act="restore" data-key="' + esc(c.key) + '" type="button">Restore</button>'
+          : '<button class="btn btn--danger" data-act="' + (c.kind === "new" ? "delete" : "hide") + '" ' + (c.kind === "new" ? 'data-id="' + esc(c.id) + '"' : 'data-key="' + esc(c.key) + '"') + ' type="button">Delete</button>';
+        return '<article class="card' + (c.kind === "hidden" ? " is-hidden" : "") + '"><div class="ph"><img src="' + esc(c.img) + '" alt="" loading="lazy">' + tag + '</div>' +
+          '<div class="body"><div class="cap">' + (esc(c.cap) || "<em>No caption</em>") + '</div><div class="meta">' + esc(CATS[c.cat] || c.cat) + '</div><div class="row">' + btn + '</div></div></article>';
+      }).join("") : '<p class="hint">Nothing here yet.</p>';
+    }
+    $("#tabs").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-f]"); if (!b) return;
+      filter = b.getAttribute("data-f");
+      Array.prototype.forEach.call(document.querySelectorAll("#tabs .chip"), function (x) { x.classList.toggle("on", x === b); });
+      render();
+    });
+    $("#grid").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act]"); if (!b) return;
+      var act = b.getAttribute("data-act");
+      if (act !== "restore" && !confirm("Delete this photo from the website?")) return;
+      b.disabled = true;
+      var body = { action: act };
+      if (b.hasAttribute("data-id")) body.id = b.getAttribute("data-id"); else body.key = b.getAttribute("data-key");
+      api("POST", "/api/admin", body)
+        .then(function () { toast(act === "restore" ? "Photo restored" : "Photo deleted"); return refresh(); })
+        .catch(function (err) { toast(err.message); b.disabled = false; });
+    });
+
+    // ---------- upload queue ----------
+    var queue = [];
+    var fileInput = $("#file"), drop = $("#drop");
+    drop.addEventListener("click", function () { fileInput.click(); });
+    drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); } });
+    drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("is-over"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("is-over"); });
+    drop.addEventListener("drop", function (e) { e.preventDefault(); drop.classList.remove("is-over"); addFiles(e.dataTransfer.files); });
+    fileInput.addEventListener("change", function () { addFiles(fileInput.files); fileInput.value = ""; });
+
+    function niceCaption(name) {
+      return name.replace(/\.[^.]+$/, "").replace(/^(IMG|VID|PXL|DSC|photo)[_-]?/i, "").replace(/[\d_-]{6,}/g, "").replace(/[_-]+/g, " ").trim().slice(0, 80);
+    }
+    function addFiles(list) {
+      Array.prototype.forEach.call(list, function (f) {
+        if (!/^image\//.test(f.type) && !/\.(heic|heif)$/i.test(f.name)) return;
+        var item = { file: f, url: URL.createObjectURL(f), status: "", done: false };
+        queue.push(item);
+      });
+      drawQueue();
+    }
+    function drawQueue() {
+      var q = $("#queue"); q.innerHTML = "";
+      queue.forEach(function (it, i) {
+        var row = document.createElement("div"); row.className = "q";
+        row.innerHTML = '<img alt="">' +
+          '<input class="input" placeholder="Caption (e.g. Sorting the cherries)" maxlength="80">' +
+          '<select class="input"><option value="harvest">Harvest</option><option value="process">Drying &amp; processing</option></select>' +
+          '<span class="st"></span>';
+        row.querySelector("img").src = it.url;
+        var cap = row.querySelector("input"), cat = row.querySelector("select"), st = row.querySelector(".st");
+        if (it.cap == null) it.cap = niceCaption(it.file.name);
+        cap.value = it.cap; cat.value = it.cat || "process";
+        cap.addEventListener("input", function () { it.cap = cap.value; });
+        cat.addEventListener("change", function () { it.cat = cat.value; });
+        it.cat = cat.value;
+        st.textContent = it.status; st.className = "st" + (it.done ? " ok" : it.error ? " bad" : "");
+        it.st = st;
+        q.appendChild(row);
+      });
+      $("#qActions").hidden = !queue.length;
+    }
+    $("#qClear").addEventListener("click", function () { queue.forEach(function (it) { URL.revokeObjectURL(it.url); }); queue = []; drawQueue(); });
+
+    // resize in the browser → WebP (JPEG fallback), keeps uploads small and fast
+    function loadBitmap(file) {
+      if (window.createImageBitmap) {
+        return createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return loadImg(file); });
+      }
+      return loadImg(file);
+    }
+    function loadImg(file) {
+      return new Promise(function (res, rej) {
+        var img = new Image(); var u = URL.createObjectURL(file);
+        img.onload = function () { res(img); }; img.onerror = function () { rej(new Error("This file can't be read here. Try a JPG.")); };
+        img.src = u;
+      });
+    }
+    function encode(src, max, quality) {
+      var w = src.width, h = src.height, s = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+      var ctx = c.getContext("2d"); ctx.imageSmoothingQuality = "high"; ctx.drawImage(src, 0, 0, c.width, c.height);
+      return new Promise(function (res) {
+        c.toBlob(function (b) {
+          if (b && b.type === "image/webp") return res({ blob: b, w: c.width, h: c.height });
+          c.toBlob(function (j) { res({ blob: j, w: c.width, h: c.height }); }, "image/jpeg", 0.84);
+        }, "image/webp", quality);
+      });
+    }
+    function toB64(blob) {
+      return new Promise(function (res, rej) {
+        var r = new FileReader();
+        r.onload = function () { res(String(r.result).split(",")[1]); };
+        r.onerror = rej; r.readAsDataURL(blob);
+      });
+    }
+    function setSt(it, txt, cls) { it.status = txt; if (it.st) { it.st.textContent = txt; it.st.className = "st" + (cls ? " " + cls : ""); } }
+
+    $("#qUpload").addEventListener("click", function () {
+      var btn = this; btn.disabled = true; $("#qClear").disabled = true;
+      var todo = queue.filter(function (it) { return !it.done; });
+      var chain = Promise.resolve(), ok = 0;
+      todo.forEach(function (it) {
+        chain = chain.then(function () {
+          it.error = false; setSt(it, "Preparing…");
+          return loadBitmap(it.file).then(function (bmp) {
+            return Promise.all([encode(bmp, 1600, 0.8), encode(bmp, 640, 0.74)]);
+          }).then(function (r) {
+            setSt(it, "Uploading…");
+            return Promise.all([toB64(r[0].blob), toB64(r[1].blob)]).then(function (b) {
+              return api("POST", "/api/admin", { action: "upload", cap: it.cap || "", cat: it.cat, w: r[0].w, h: r[0].h, lg: b[0], sm: b[1] });
+            });
+          }).then(function () { it.done = true; ok++; setSt(it, "Uploaded ✓", "ok"); })
+            .catch(function (err) { it.error = true; setSt(it, err.message || "Failed", "bad"); });
+        });
+      });
+      chain.then(function () {
+        btn.disabled = false; $("#qClear").disabled = false;
+        queue = queue.filter(function (it) { return !it.done; });
+        drawQueue();
+        if (ok) toast(ok + (ok === 1 ? " photo" : " photos") + " added");
+        return refresh();
+      });
+    });
+
+    // ---------- start ----------
+    refresh().catch(function () { showLogin(); });
+  })();
+  </script>
+</body>
+</html>

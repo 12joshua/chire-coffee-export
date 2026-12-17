@@ -14,9 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2">
+  <link rel="stylesheet" href="css/styles.css?v=4">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/gallery-data.js?v=4" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </head>
 <body>
 
@@ -104,7 +105,7 @@
         <a href="#coffee">Our Coffee</a>
         <a href="#process">Our Process</a>
         <a href="#origins">Origins</a>
-        <a href="#gallery">Gallery</a>
+        <a href="#/gallery" data-gallery-open>Gallery</a>
         <a href="#contact" class="nav__cta">Contact us</a>
       </nav>
 
@@ -428,9 +429,10 @@
             <img src="assets/img/cherries-drying-sm.webp" srcset="assets/img/cherries-drying-sm.webp 520w, assets/img/cherries-drying-lg.webp 900w" sizes="(max-width: 860px) 50vw, 25vw" alt="Coffee cherries drying in the sun" width="520" height="693" loading="lazy" decoding="async">
             <span class="g-cap">Cherries drying</span>
           </a>
-          <a class="g-item g-p" href="assets/img/raised-beds-shade-lg.webp" data-lightbox>
-            <img src="assets/img/raised-beds-shade-sm.webp" srcset="assets/img/raised-beds-shade-sm.webp 520w, assets/img/raised-beds-shade-lg.webp 900w" sizes="(max-width: 860px) 50vw, 25vw" alt="Raised drying beds under shade nets" width="520" height="693" loading="lazy" decoding="async">
-            <span class="g-cap">Shade drying</span>
+          <a class="g-item g-p g-video" href="assets/media/video/process.mp4" data-lightbox data-video data-poster="assets/media/video/process-poster.webp">
+            <video data-src="assets/media/video/process.mp4" poster="assets/media/video/process-poster.webp" muted loop playsinline preload="none" aria-label="Natural processing at the washing station"></video>
+            <span class="g-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="g-cap">On film</span>
           </a>
           <a class="g-item g-l" href="assets/img/hand-sorting-lg.webp" data-lightbox>
             <img src="assets/img/hand-sorting-sm.webp" srcset="assets/img/hand-sorting-sm.webp 720w, assets/img/hand-sorting-lg.webp 1280w" sizes="(max-width: 860px) 100vw, 50vw" alt="Hand-sorting coffee on the drying beds" width="720" height="406" loading="lazy" decoding="async">
@@ -440,6 +442,10 @@
             <img src="assets/img/beds-workers-sm.webp" srcset="assets/img/beds-workers-sm.webp 520w, assets/img/beds-workers-lg.webp 900w" sizes="(max-width: 860px) 50vw, 25vw" alt="Workers turning coffee on raised beds" width="520" height="693" loading="lazy" decoding="async">
             <span class="g-cap">Turning the beds</span>
           </a>
+        </div>
+        <div class="g-more reveal">
+          <a href="#/gallery" class="btn btn--dark" data-gallery-open>View full gallery <svg><use href="#ico-arrow"/></svg></a>
+          <span class="g-more__count">30 photos &amp; film from origin</span>
         </div>
       </div>
     </section>
@@ -521,7 +527,7 @@
         <a href="#coffee">Our Coffee</a>
         <a href="#process">Our Process</a>
         <a href="#origins">Origins</a>
-        <a href="#gallery">Gallery</a>
+        <a href="#/gallery" data-gallery-open>Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="footer__social">
@@ -535,8 +541,34 @@
     </div>
   </footer>
 
+  <!-- ================= FULL GALLERY (client-side view, no reload) ================= -->
+  <div class="gview" id="gview" role="dialog" aria-modal="true" aria-labelledby="gviewTitle" hidden>
+    <header class="gview__bar">
+      <div class="container gview__barin">
+        <a href="#gallery" class="gview__back" data-gallery-close><svg><use href="#ico-arrow"/></svg> Back</a>
+        <img class="gview__mark" src="assets/favicon.svg" alt="" width="40" height="40">
+        <div class="gview__filters" role="tablist" aria-label="Filter gallery">
+          <button type="button" class="chip is-on" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="harvest">Harvest</button>
+          <button type="button" class="chip" data-filter="process">Drying &amp; processing</button>
+          <button type="button" class="chip" data-filter="film">Film</button>
+        </div>
+      </div>
+    </header>
+    <div class="container gview__head">
+      <p class="kicker"><span>05</span> At origin · Gallery</p>
+      <h2 class="title" id="gviewTitle">Life at <em>origin.</em></h2>
+      <p class="gview__txt">Harvest, sorting and slow drying across our partner washing stations in Sidama, Guji and Yirgacheffe.</p>
+    </div>
+    <div class="container"><div class="gview__grid" id="gviewGrid"></div></div>
+    <div class="container gview__foot">
+      <a href="#contact" class="btn btn--gold" data-gallery-close>Request samples <svg><use href="#ico-arrow"/></svg></a>
+    </div>
+  </div>
+
   <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
     <img alt="">
+    <video controls playsinline preload="none" hidden></video>
     <button class="lightbox__btn lightbox__close" type="button" aria-label="Close">&times;</button>
     <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo">&#8249;</button>
     <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo">&#8250;</button>
