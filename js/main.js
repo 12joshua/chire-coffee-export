@@ -181,6 +181,45 @@
     });
   }
 
+  // ---- Gallery lightbox ----
+  var lb = $("#lightbox");
+  var shots = $$("[data-lightbox]");
+  if (lb && shots.length && typeof lb.showModal === "function") {
+    var lbImg = $("img", lb), lbCap = $(".lightbox__cap", lb), cur = 0;
+    var show = function (i) {
+      cur = (i + shots.length) % shots.length;
+      var a = shots[cur], thumb = $("img", a);
+      lbImg.src = a.getAttribute("href");
+      lbImg.alt = thumb ? thumb.alt : "";
+      lbCap.textContent = ($(".g-cap", a) || {}).textContent || "";
+    };
+    shots.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        show(i);
+        lb.showModal();
+        document.body.style.overflow = "hidden";
+      });
+    });
+    lb.addEventListener("close", function () { document.body.style.overflow = ""; lbImg.removeAttribute("src"); });
+    $(".lightbox__close", lb).addEventListener("click", function () { lb.close(); });
+    $(".lightbox__prev", lb).addEventListener("click", function () { show(cur - 1); });
+    $(".lightbox__next", lb).addEventListener("click", function () { show(cur + 1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(cur - 1);
+      if (e.key === "ArrowRight") show(cur + 1);
+    });
+    var sx = null;
+    lb.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+      sx = null;
+    });
+  }
+
   // ---- Reveal on scroll ----
   var reveals = $$(".reveal");
   if ("IntersectionObserver" in window) {
