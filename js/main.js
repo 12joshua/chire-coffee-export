@@ -33,15 +33,26 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  var drawer = $("#drawer");
+  var lastFocus = null;
   var setMenu = function (open) {
-    nav.classList.toggle("is-open", open);
+    if (!drawer || drawer.classList.contains("is-open") === open) return;
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    document.body.style.overflow = open ? "hidden" : "";
+    document.body.classList.toggle("menu-open", open);
+    if (open) {
+      lastFocus = document.activeElement;
+      setTimeout(function () { var c = $(".drawer__close", drawer); if (c) c.focus({ preventScroll: true }); }, 80);
+    } else if (lastFocus && lastFocus.focus) {
+      lastFocus.focus({ preventScroll: true });
+    }
   };
-  toggle.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
-  $$("#navLinks a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  toggle.addEventListener("click", function () { setMenu(true); });
+  $$("[data-drawer-close]").forEach(function (el) { el.addEventListener("click", function () { setMenu(false); }); });
+  $$("[data-drawer-link]").forEach(function (a) { a.addEventListener("click", function () { lastFocus = null; setMenu(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 860) setMenu(false); });
 
   // ---- Build collection matrix ----
   var matrix = $(".matrix");
@@ -405,6 +416,7 @@
       entries.forEach(function (en) {
         if (en.isIntersecting && (!gview || gview.hidden)) {
           links.forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
+          $$(".drawer__links a").forEach(function (a) { a.classList.toggle("is-active", a.getAttribute("href") === "#" + en.target.id); });
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
