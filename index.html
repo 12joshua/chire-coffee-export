@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chire Coffee Export — Ethiopian Specialty Coffee</title>
+  <meta name="description" content="Chire Coffee Export sources, processes and exports distinctive Ethiopian coffees from Sidama, Guji and Yirgacheffe — washed, natural, anaerobic and honey processed.">
+  <meta name="theme-color" content="#33241b">
+  <meta property="og:title" content="Chire Coffee Export — Rooted in origin. Prepared for the world.">
+  <meta property="og:description" content="Ethiopian specialty coffee from Sidama, Guji and Yirgacheffe. Washed, natural, anaerobic and honey processes.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Reusable SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Ripe coffee cherry -->
+      <radialGradient id="cherryFill" cx="36%" cy="32%" r="78%">
+        <stop offset="0" stop-color="#f0704c"/>
+        <stop offset=".38" stop-color="#cf3424"/>
+        <stop offset=".78" stop-color="#8a1812"/>
+        <stop offset="1" stop-color="#52090a"/>
+      </radialGradient>
+      <symbol id="cherry" viewBox="-64 -64 128 128">
+        <ellipse rx="57" ry="53" fill="url(#cherryFill)"/>
+        <ellipse rx="57" ry="53" fill="none" stroke="#ff9a72" stroke-opacity=".18" stroke-width="2"/>
+        <g transform="translate(30 -36) rotate(30)">
+          <circle r="9" fill="#5c0f0b"/>
+          <circle r="5" fill="#2e0605"/>
+          <path d="M-4 -1 4 1M-1 -4 1 4" stroke="#8b2a1c" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+        <ellipse cx="-22" cy="-20" rx="17" ry="9" fill="#fff" fill-opacity=".38" transform="rotate(-32 -22 -20)"/>
+        <ellipse cx="-30" cy="-12" rx="4" ry="2.6" fill="#fff" fill-opacity=".75" transform="rotate(-32 -30 -12)"/>
+      </symbol>
+
+      <!-- Green (unroasted) coffee bean -->
+      <radialGradient id="greenFill" cx="36%" cy="28%" r="82%">
+        <stop offset="0" stop-color="#e4e6bf"/>
+        <stop offset=".42" stop-color="#b3bd82"/>
+        <stop offset=".82" stop-color="#7d8a4f"/>
+        <stop offset="1" stop-color="#56622f"/>
+      </radialGradient>
+      <symbol id="greenbean" viewBox="-60 -80 120 160">
+        <ellipse rx="54" ry="74" fill="url(#greenFill)"/>
+        <path d="M2 -66 C -20 -32 20 30 -2 66" fill="none" stroke="#4e5a2b" stroke-width="7" stroke-linecap="round"/>
+        <path d="M2 -66 C -20 -32 20 30 -2 66" fill="none" stroke="#f2f0d4" stroke-opacity=".75" stroke-width="2" transform="translate(4.5 0)"/>
+        <ellipse cx="-22" cy="-34" rx="11" ry="21" fill="#fff" fill-opacity=".2" transform="rotate(18 -22 -34)"/>
+      </symbol>
+
+      <!-- Coffee leaf -->
+      <linearGradient id="leafFill" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7fae48"/>
+        <stop offset=".55" stop-color="#4f8030"/>
+        <stop offset="1" stop-color="#2c5a1f"/>
+      </linearGradient>
+      <symbol id="leaf" viewBox="-42 -92 84 184">
+        <path d="M0 -88 C 38 -54 40 28 0 88 C -40 28 -38 -54 0 -88Z" fill="url(#leafFill)"/>
+        <path d="M0 -80 C 4 -30 -4 30 0 82" fill="none" stroke="#b9d68a" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M1 -44 22 -58M0 -12 26 -30M0 20 24 2M0 50 18 36M-1 -44 -22 -58M-1 -12 -26 -30M-1 20 -24 2M-1 50 -18 36" fill="none" stroke="#b9d68a" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M-10 -60 C -2 -70 6 -70 12 -64" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Cherry branch (leaves + cluster) -->
+      <symbol id="branch" viewBox="-170 -170 340 340">
+        <path d="M-150 120 C -60 60 20 10 140 -110" fill="none" stroke="#5a3d22" stroke-width="7" stroke-linecap="round"/>
+        <use href="#leaf" x="-42" y="-92" width="84" height="184" transform="translate(-56 -50) rotate(-60) scale(1.08)"/>
+        <use href="#leaf" x="-42" y="-92" width="84" height="184" transform="translate(86 34) rotate(70) scale(1.02)"/>
+        <use href="#leaf" x="-42" y="-92" width="84" height="184" transform="translate(112 -128) rotate(30) scale(.82)"/>
+        <use href="#cherry" x="-64" y="-64" width="128" height="128" transform="translate(-22 48) scale(.8)"/>
+        <use href="#cherry" x="-64" y="-64" width="128" height="128" transform="translate(50 24) scale(.76)"/>
+        <use href="#cherry" x="-64" y="-64" width="128" height="128" transform="translate(14 -32) scale(.74)"/>
+        <use href="#cherry" x="-64" y="-64" width="128" height="128" transform="translate(-56 -4) scale(.72)"/>
+        <use href="#cherry" x="-64" y="-64" width="128" height="128" transform="translate(36 90) scale(.64)"/>
+      </symbol>
+      <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ico-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.07.89.9-2.99-.2-.31a8.22 8.22 0 1 1 6.87 3.74Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.73 6.73 0 0 1-3.36-2.94c-.25-.44.25-.41.72-1.36.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47a.9.9 0 0 0-.66.31 2.76 2.76 0 0 0-.86 2.05 4.8 4.8 0 0 0 1 2.54 10.96 10.96 0 0 0 4.2 3.71c1.56.68 2.18.74 2.96.62.48-.07 1.46-.6 1.67-1.18.2-.58.2-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+      <symbol id="ico-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></g></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= NAV ================= -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#top" class="brand" aria-label="Chire Coffee Export — home">
+        <img class="brand__mark" src="assets/favicon.svg" alt="" width="52" height="52">
+        <span class="brand__text">
+          <span class="brand__name">Chire</span>
+          <span class="brand__sub">Coffee Export</span>
+        </span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#coffee">Our Coffee</a>
+        <a href="#process">Our Process</a>
+        <a href="#origins">Origins</a>
+        <a href="#contact" class="nav__cta">Contact us</a>
+      </nav>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero dark">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="fx" aria-hidden="true">
+        <span class="orb orb--1"></span><span class="orb orb--2"></span><span class="orb orb--3"></span><span class="orb orb--4"></span>
+        <span class="spotlight"></span>
+      </div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">Ethiopia · Specialty Coffee</p>
+          <h1 class="hero__title reveal">
+            <span class="line">From Farm to Cup,</span>
+            <em class="line">Quality Without</em>
+            <em class="line">Compromise.</em>
+          </h1>
+          <p class="hero__lead reveal">We source and process distinctive Ethiopian coffees from celebrated growing regions, with care at every stage from harvest to export.</p>
+          <div class="hero__actions reveal">
+            <a href="#coffee" class="btn btn--gold">Explore our coffee <svg><use href="#ico-arrow"/></svg></a>
+            <a href="#about" class="btn btn--ghost">Meet Chire <svg><use href="#ico-down"/></svg></a>
+          </div>
+        </div>
+
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__halo"></div>
+          <div class="hero__ring"></div>
+          <div class="hero__ring hero__ring--2"></div>
+          <svg class="b b1"><use href="#branch"/></svg>
+          <svg class="b b2"><use href="#cherry"/></svg>
+          <svg class="b b3"><use href="#greenbean"/></svg>
+          <svg class="b b4"><use href="#greenbean"/></svg>
+          <svg class="b b5"><use href="#cherry"/></svg>
+          <svg class="b b6"><use href="#greenbean"/></svg>
+          <svg class="b b7"><use href="#leaf"/></svg>
+          <div class="hero__badge">
+            <span class="hero__badge-num">12</span>
+            <span class="hero__badge-txt">coffee<br>profiles</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container hero__foot">
+        <span>From the farm to the cup</span>
+        <span class="hero__line"></span>
+        <span>01 / Ethiopia</span>
+      </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Sidama</span><i>✦</i><span>Guji</span><i>✦</i><span>Yirgacheffe</span><i>✦</i><span>Washed</span><i>✦</i><span>Natural</span><i>✦</i><span>Anaerobic</span><i>✦</i><span>Honey</span><i>✦</i>
+        <span>Sidama</span><i>✦</i><span>Guji</span><i>✦</i><span>Yirgacheffe</span><i>✦</i><span>Washed</span><i>✦</i><span>Natural</span><i>✦</i><span>Anaerobic</span><i>✦</i><span>Honey</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section light" id="about">
+      <div class="container split">
+        <div class="split__head">
+          <p class="kicker reveal"><span>01</span> Who we are</p>
+          <h2 class="title reveal">Good coffee begins<br><em>with good origins.</em></h2>
+          <div class="about__media reveal" aria-hidden="true">
+            <div class="frame frame--tall">
+              <svg class="frame__bean"><use href="#branch"/></svg>
+              <span class="frame__cap">Chire Coffee Export · Ethiopia</span>
+            </div>
+          </div>
+        </div>
+        <div class="split__body">
+          <p class="lead reveal">Chire Coffee Export is an Ethiopian coffee producer and exporter focused on quality, traceability and long-term relationships.</p>
+          <p class="reveal">We work close to the source, connecting coffee-growing communities and processing facilities with buyers around the world. Our work spans farm-level sourcing, coffee processing and export preparation.</p>
+          <p class="reveal">We value consistency, clear communication and coffee that expresses the character of its origin.</p>
+
+          <ul class="pillars reveal">
+            <li><strong>Quality</strong><span>Lots prepared to buyer specifications and quality goals.</span></li>
+            <li><strong>Traceability</strong><span>Batches identified by origin, process and harvest.</span></li>
+            <li><strong>Relationships</strong><span>Long-term partnerships built on transparency.</span></li>
+          </ul>
+
+          <a href="#contact" class="link-arrow reveal">Start a conversation <svg><use href="#ico-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COFFEE ================= -->
+    <section class="section dark" id="coffee">
+      <div class="fx" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span></div>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker reveal"><span>02</span> Our coffee</p>
+            <h2 class="title reveal">Distinct origins.<br><em>Different expressions.</em></h2>
+          </div>
+          <p class="section-head__txt reveal">Chire Coffee Export supplies a wide range of Ethiopian coffee from the country's renowned coffee-growing regions, offering multiple processing methods to meet different buyer requirements.</p>
+        </div>
+
+        <div class="origins-grid">
+          <article class="origin-card reveal" data-glow data-origin="Sidama">
+            <div class="origin-card__art" aria-hidden="true">
+              <svg class="oc-bean"><use href="#greenbean"/></svg>
+            </div>
+            <p class="origin-card__num">01 / Region</p>
+            <h3>Sidama</h3>
+            <p>Known for expressive, layered coffees, prepared across natural, washed and specialty lots.</p>
+            <ul class="tags"><li>Washed</li><li>Natural</li><li>Anaerobic</li><li>Honey</li></ul>
+          </article>
+          <article class="origin-card reveal" data-glow data-origin="Guji">
+            <div class="origin-card__art" aria-hidden="true">
+              <svg class="oc-bean"><use href="#greenbean"/></svg>
+            </div>
+            <p class="origin-card__num">02 / Region</p>
+            <h3>Guji</h3>
+            <p>Highland coffees shaped by their growing environment, with lots prepared across traditional and experimental processes.</p>
+            <ul class="tags"><li>Washed</li><li>Natural</li><li>Anaerobic</li><li>Honey</li></ul>
+          </article>
+          <article class="origin-card reveal" data-glow data-origin="Yirgacheffe">
+            <div class="origin-card__art" aria-hidden="true">
+              <svg class="oc-bean"><use href="#greenbean"/></svg>
+            </div>
+            <p class="origin-card__num">03 / Region</p>
+            <h3>Yirgacheffe</h3>
+            <p>A celebrated coffee origin with carefully selected lots and distinctive regional character.</p>
+            <ul class="tags"><li>Washed</li><li>Natural</li><li>Anaerobic</li><li>Honey</li></ul>
+          </article>
+        </div>
+
+        <!-- Collection matrix -->
+        <div class="collection reveal" data-glow>
+          <div class="collection__head">
+            <div>
+              <p class="eyebrow">Ethiopian coffee collection</p>
+              <h3 class="collection__title">Three origins · Four processing methods</h3>
+            </div>
+            <div class="collection__count"><span>12</span> profiles available</div>
+          </div>
+
+          <div class="matrix" role="table" aria-label="Available origins and processes">
+            <div class="matrix__row matrix__row--head" role="row">
+              <span role="columnheader">Origin</span>
+              <span role="columnheader">Washed</span>
+              <span role="columnheader">Natural</span>
+              <span role="columnheader">Anaerobic</span>
+              <span role="columnheader">Honey</span>
+            </div>
+            <!-- rows are filled by js/main.js from the COLLECTION data -->
+          </div>
+          <p class="collection__hint">Select any coffee to request current availability or a sample.</p>
+        </div>
+
+        <div class="methods">
+          <div class="method reveal">
+            <span class="method__n">i</span>
+            <h4>Washed</h4>
+            <p>Fruit is removed before drying, producing clean, bright and clearly defined cups.</p>
+          </div>
+          <div class="method reveal">
+            <span class="method__n">ii</span>
+            <h4>Natural</h4>
+            <p>Whole cherries dry intact, giving fuller body and pronounced fruit character.</p>
+          </div>
+          <div class="method reveal">
+            <span class="method__n">iii</span>
+            <h4>Anaerobic</h4>
+            <p>Controlled, oxygen-limited fermentation with recorded batch data for distinctive profiles.</p>
+          </div>
+          <div class="method reveal">
+            <span class="method__n">iv</span>
+            <h4>Honey</h4>
+            <p>Skin removed, mucilage left on during drying — balancing sweetness, body and clarity.</p>
+          </div>
+        </div>
+
+        <p class="note reveal">Coffee availability, grades, volumes and specifications vary by harvest and contract. Contact us for current offers.</p>
+      </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section class="section light" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker reveal"><span>03</span> Process &amp; quality</p>
+            <h2 class="title reveal">Thoughtful processing.<br><em>Consistent standards.</em></h2>
+          </div>
+          <div class="section-head__txt">
+            <p class="reveal">We combine established coffee processing practices with controlled specialty experiments. Each lot is handled with attention to separation, timing, drying and quality checks.</p>
+            <a href="#contact" class="link-arrow reveal" data-prefill="I'd like to know more about your processing.">Ask about our processing <svg><use href="#ico-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__n">01</span>
+            <h3>Lot separation</h3>
+            <p>We keep batches identified by origin, process and harvest details to support traceability.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n">02</span>
+            <h3>Controlled fermentation</h3>
+            <p>Selected anaerobic lots are monitored with recorded batch information and defined processing protocols.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n">03</span>
+            <h3>Careful drying</h3>
+            <p>Drying is managed with attention to bed conditions, turning, moisture development and lot separation.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__n">04</span>
+            <h3>Quality evaluation</h3>
+            <p>We assess prepared coffees and work with buyers on samples and specifications before contracting.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= APPROACH QUOTE ================= -->
+    <section class="approach dark">
+      <div class="fx" aria-hidden="true"><span class="aurora"></span><span class="orb orb--a"></span><span class="orb orb--b"></span></div>
+      <div class="container approach__inner">
+        <p class="eyebrow reveal">Our approach</p>
+        <blockquote class="reveal">
+          <p>Respect the origin.<br><em>Protect the quality.</em></p>
+        </blockquote>
+        <p class="approach__txt reveal">Strong coffee partnerships grow through transparency, reliable preparation and a shared commitment to quality.</p>
+      </div>
+    </section>
+
+    <!-- ================= ORIGINS ================= -->
+    <section class="section light" id="origins">
+      <div class="container split split--map">
+        <div class="split__body">
+          <p class="kicker reveal"><span>04</span> From Ethiopia</p>
+          <h2 class="title reveal">Closer to the coffee.<br><em>Closer to its story.</em></h2>
+          <p class="reveal">Our sourcing and processing network includes coffee-growing areas and specialty production facilities in Sidama, Guji and Yirgacheffe. Working close to origin helps us follow each lot through preparation and export.</p>
+
+          <dl class="stats reveal">
+            <div><dt>03</dt><dd>Key coffee regions</dd></div>
+            <div><dt>04</dt><dd>Processing styles</dd></div>
+            <div><dt>12</dt><dd>Coffee profiles</dd></div>
+            <div><dt>100<small>%</small></dt><dd>Ethiopian origin</dd></div>
+          </dl>
+        </div>
+
+        <figure class="map reveal" aria-label="Map of Ethiopia showing Sidama, Guji and Yirgacheffe">
+          <svg viewBox="-20 -20 640 500" role="img">
+            <title>Ethiopia — Sidama, Guji and Yirgacheffe coffee regions</title>
+            <defs>
+              <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+                <circle cx="4.5" cy="4.5" r="1.5" class="map__dot"/>
+              </pattern>
+            </defs>
+            <polygon class="map__shape" points="140,28 196,4 220,24 244,12 280,20 316,36 344,64 376,100 352,136 392,164 412,220 440,240 480,260 520,280 592,280 476,400 428,404 392,428 360,440 328,444 312,432 272,460 240,464 204,456 156,424 128,420 112,388 92,384 68,336 40,312 0,288 16,264 44,256 52,176 72,172 92,116 124,92"/>
+            <polygon class="map__outline" points="140,28 196,4 220,24 244,12 280,20 316,36 344,64 376,100 352,136 392,164 412,220 440,240 480,260 520,280 592,280 476,400 428,404 392,428 360,440 328,444 312,432 272,460 240,464 204,456 156,424 128,420 112,388 92,384 68,336 40,312 0,288 16,264 44,256 52,176 72,172 92,116 124,92"/>
+
+            <g class="map__city">
+              <circle cx="230" cy="239" r="4"/>
+              <text x="242" y="236">Addis Ababa</text>
+            </g>
+
+            <g class="pin" data-region="Sidama">
+              <line x1="219" y1="318" x2="320" y2="300"/>
+              <circle class="pin__pulse" cx="219" cy="318" r="7"/>
+              <circle class="pin__dot" cx="219" cy="318" r="6"/>
+              <text x="326" y="305">Sidama</text>
+            </g>
+            <g class="pin" data-region="Guji">
+              <line x1="236" y1="380" x2="320" y2="392"/>
+              <circle class="pin__pulse" cx="236" cy="380" r="7"/>
+              <circle class="pin__dot" cx="236" cy="380" r="6"/>
+              <text x="326" y="397">Guji</text>
+            </g>
+            <g class="pin" data-region="Yirgacheffe">
+              <line x1="208" y1="354" x2="120" y2="354"/>
+              <circle class="pin__pulse" cx="208" cy="354" r="7"/>
+              <circle class="pin__dot" cx="208" cy="354" r="6"/>
+              <text x="114" y="359" text-anchor="end">Yirgacheffe</text>
+            </g>
+          </svg>
+          <figcaption>Sidama · Guji · Yirgacheffe — Southern Ethiopia</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="section dark" id="contact">
+      <div class="fx" aria-hidden="true"><span class="orb orb--a"></span><span class="orb orb--b"></span></div>
+      <div class="container contact">
+        <div class="contact__intro">
+          <p class="kicker reveal"><span>05</span> Let's connect</p>
+          <h2 class="title reveal">Let's talk<br><em>about your next coffee.</em></h2>
+          <p class="reveal">For roasters, importers and coffee partners. Tell us what origins, processes and volumes you are looking for — we will be glad to discuss current availability, specifications and samples.</p>
+
+          <div class="channels reveal">
+            <a class="channel" data-glow href="https://wa.me/251939341425" target="_blank" rel="noopener">
+              <svg><use href="#ico-wa"/></svg>
+              <span><small>WhatsApp</small>+251 939 341 425</span>
+            </a>
+            <a class="channel" data-glow href="https://www.instagram.com/chire.coffee" target="_blank" rel="noopener">
+              <svg><use href="#ico-ig"/></svg>
+              <span><small>Instagram</small>@chire.coffee</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="inquiry reveal" id="inquiry" novalidate data-glow>
+          <h3 class="inquiry__title">Start a conversation</h3>
+          <p class="inquiry__sub">Looking for Ethiopian coffee? Send a request for current offers, samples or partnership inquiries.</p>
+
+          <div class="field-row">
+            <label class="field"><span>Name *</span><input name="name" required autocomplete="name"></label>
+            <label class="field"><span>Company</span><input name="company" autocomplete="organization"></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Country *</span><input name="country" required autocomplete="country-name"></label>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Origin</span>
+              <select name="origin">
+                <option value="">Any origin</option>
+                <option>Sidama</option><option>Guji</option><option>Yirgacheffe</option>
+              </select>
+            </label>
+            <label class="field"><span>Process</span>
+              <select name="process">
+                <option value="">Any process</option>
+                <option>Washed</option><option>Natural</option><option>Anaerobic</option><option>Honey</option>
+              </select>
+            </label>
+          </div>
+          <label class="field"><span>Interested in</span>
+            <select name="type">
+              <option>Current offers</option>
+              <option>Sample request</option>
+              <option>Partnership inquiry</option>
+            </select>
+          </label>
+          <label class="field"><span>Message *</span><textarea name="message" rows="4" required placeholder="Volumes, grades, timing…"></textarea></label>
+
+          <button class="btn btn--gold btn--full" type="submit"><svg><use href="#ico-wa"/></svg> Send via WhatsApp</button>
+          <p class="inquiry__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#top" class="footer__logo" aria-label="Chire Coffee Export — back to top">
+          <img src="assets/favicon.svg" alt="Chire Coffee Export — since 2012" width="132" height="132" loading="lazy">
+        </a>
+        <p class="footer__tag"><em>From the farm to the cup.</em></p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#coffee">Our Coffee</a>
+        <a href="#process">Our Process</a>
+        <a href="#origins">Origins</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer__social">
+        <a href="https://wa.me/251939341425" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#ico-wa"/></svg></a>
+        <a href="https://www.instagram.com/chire.coffee" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#ico-ig"/></svg></a>
+      </div>
+    </div>
+    <div class="container footer__base">
+      <span>© <span id="year">2026</span> Chire Coffee Export. All rights reserved.</span>
+      <span>Sidama · Guji · Yirgacheffe — Ethiopia</span>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/251939341425" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg><use href="#ico-wa"/></svg>
+  </a>
+
+</body>
+</html>
