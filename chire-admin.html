@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Gallery admin — Chire Coffee Export</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
     .login { min-height: 100vh; display: grid; place-items: center; padding: 24px;
       background: radial-gradient(80% 60% at 70% 0%, rgba(201, 163, 106, .25), transparent 60%), var(--espresso); }
     .login form { width: min(400px, 100%); background: #fff; border-radius: 14px; padding: 36px 32px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6); }
-    .login img { width: 64px; height: 64px; display: block; margin: 0 auto 14px; }
+    .login img { width: auto; height: 60px; display: block; margin: 0 auto 18px; }
     .login h1 { text-align: center; font-size: 32px; margin-bottom: 4px; }
     .login p.sub { text-align: center; color: var(--ink-soft); margin-bottom: 24px; font-size: 14px; }
     label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
@@ -50,7 +50,7 @@
     /* dashboard */
     .bar { position: sticky; top: 0; z-index: 5; background: rgba(255, 255, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
     .bar .wrap { display: flex; align-items: center; gap: 14px; height: 68px; }
-    .bar img { width: 40px; height: 40px; }
+    .bar img { width: auto; height: 40px; }
     .bar strong { font-family: var(--serif); font-size: 22px; font-weight: 500; }
     .bar .sp { flex: 1; }
     .bar a { color: var(--ink-soft); font-size: 14px; text-decoration: none; }
@@ -102,7 +102,7 @@
   <!-- LOGIN -->
   <div class="login" id="loginView" hidden>
     <form id="loginForm" autocomplete="on">
-      <img src="assets/favicon.svg" alt="Chire Coffee Export">
+      <img src="assets/brand/logo-dark.svg" alt="Chire Coffee Export" width="134" height="60">
       <h1>Gallery <em>admin</em></h1>
       <p class="sub">Sign in to add or remove gallery photos.</p>
       <label for="u">Username</label>
@@ -118,7 +118,7 @@
   <div id="appView" hidden>
     <header class="bar">
       <div class="wrap">
-        <img src="assets/favicon.svg" alt="">
+        <img src="assets/brand/icon-dark.svg" alt="" width="28" height="40">
         <strong>Gallery admin</strong>
         <span class="sp"></span>
         <a class="site" href="/#/gallery" target="_blank" rel="noopener">View live gallery ↗</a>
