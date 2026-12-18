@@ -1,0 +1,8 @@
+# cPanel → Git Version Control → "Deploy HEAD Commit" runs these tasks.
+# Copies the site from the cloned repo into public_html.
+# Photos uploaded through /chire-admin (uploads/gallery/) are never touched.
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/chirecof/public_html/
+    - /bin/rsync -a --delete --exclude-from=.deployignore ./ $DEPLOYPATH

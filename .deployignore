@@ -1,0 +1,24 @@
+# Not copied to the live site (and, for server-only paths, never deleted there)
+/.git/
+/.cpanel.yml
+/.deployignore
+/.gitignore
+/.vercel/
+/.env*
+/node_modules/
+/README*
+/fancy.html
+/css/fancy.css
+/js/fancy.js
+/assets/logo.png
+/assets/roasted-coffee-beans-*.png
+/assets/beans/
+/assets/images/
+/assets/gallery/
+# server-only — keep on the server
+/uploads/gallery/
+/cgi-bin/
+/php.ini
+/.well-known/
+/error_log
+/api/error_log
