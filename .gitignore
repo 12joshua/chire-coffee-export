@@ -9,3 +9,8 @@ node_modules/
 
 # original gallery uploads (92 MB) — optimized copies live in assets/media/
 assets/gallery/
+
+# Gojo / cPanel: photos uploaded through the admin live only on the server,
+# and the admin login config lives outside public_html (never in git)
+uploads/gallery/
+chire-config.php
