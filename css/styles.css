@@ -906,6 +906,8 @@ body.is-locked, body.menu-open { overflow: hidden; }
   .pin text { font-size: 34px; }
   .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
   .brand__logo { height: 42px; }
+  .eb-sep { display: none; }
+  .eb-since { display: block; margin-top: 8px; }
   .nav.is-scrolled .brand__logo, body.gallery-open .nav .brand__logo { height: 38px; }
   :root { --navh: 64px; }
 }
