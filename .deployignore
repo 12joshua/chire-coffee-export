@@ -15,6 +15,7 @@
 /assets/beans/
 /assets/images/
 /assets/gallery/
+/deploy/
 # server-only — keep on the server
 /uploads/gallery/
 /cgi-bin/
