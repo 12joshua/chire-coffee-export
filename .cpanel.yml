@@ -5,4 +5,6 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/chirecof/public_html/
-    - /bin/rsync -a --delete --exclude-from=.deployignore ./ $DEPLOYPATH
+    # -rlt (not -a): never copy the repo's owner/group/permissions onto public_html,
+    # which would lock the web server out. Files get standard web permissions instead.
+    - /bin/rsync -rlt --omit-dir-times --delete --chmod=D755,F644 --exclude-from=.deployignore ./ $DEPLOYPATH
