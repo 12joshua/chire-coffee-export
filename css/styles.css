@@ -639,15 +639,25 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .btn--dark:hover { background: var(--roast-2); transform: translateY(-2px); }
 
 /* full gallery view — a client-side "page" (no reload) */
+/* the site header stays on top of the gallery, so it feels like the same site */
+:root { --navh: 68px; }
+body.gallery-open .nav {
+  z-index: 70; padding: 10px 0;
+  background: rgba(51, 36, 27, .96);
+  backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border-bottom-color: var(--line-dark);
+}
+body.gallery-open .nav .brand__logo { height: 48px; }
 .gview {
   position: fixed; inset: 0; z-index: 60; overflow-y: auto; overscroll-behavior: contain;
-  background: #fff; color: var(--ink); padding-bottom: 80px;
+  background: #fff; color: var(--ink); padding: var(--navh) 0 80px;
+  scroll-padding-top: calc(var(--navh) + 72px);
   opacity: 0; transform: translateY(24px); transition: opacity .45s var(--ease), transform .55s var(--ease);
 }
 .gview[hidden] { display: none; }
 .gview.is-open { opacity: 1; transform: none; }
 .gview__bar {
-  position: sticky; top: 0; z-index: 2; padding: 14px 0;
+  position: sticky; top: 0; z-index: 2; padding: 12px 0;
   background: rgba(255, 255, 255, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(30, 24, 20, .08);
 }
@@ -659,7 +669,6 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 }
 .gview__back svg { width: 16px; height: 16px; transform: rotate(-135deg); }
 .gview__back:hover { border-color: var(--gold-deep); color: var(--gold-deep); }
-.gview__mark { height: 36px; width: auto; }
 .gview__filters { margin-left: auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .gview__filters::-webkit-scrollbar { display: none; }
 .chip {
@@ -698,9 +707,11 @@ body.is-locked, body.menu-open { overflow: hidden; }
   .gv-item { margin-bottom: 10px; }
   .gv-item::after, .gv-item .g-cap { opacity: 1; }
   .gv-item .g-cap { font-size: 17px; left: 12px; bottom: 10px; }
-  .gview__barin { flex-wrap: wrap; gap: 12px; }
-  .gview__filters { order: 3; width: 100%; margin-left: 0; }
-  .gview__mark { margin-left: auto; }
+  .gview__barin { gap: 10px; }
+  .gview__back { padding: 10px 14px; flex: none; }
+  .gview__filters { margin-left: 0; flex: 1; min-width: 0; padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .chip { padding: 9px 14px; }
   .g-more { flex-direction: column; gap: 14px; }
 }
 
@@ -895,7 +906,8 @@ body.is-locked, body.menu-open { overflow: hidden; }
   .pin text { font-size: 34px; }
   .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
   .brand__logo { height: 42px; }
-  .nav.is-scrolled .brand__logo { height: 38px; }
+  .nav.is-scrolled .brand__logo, body.gallery-open .nav .brand__logo { height: 38px; }
+  :root { --navh: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

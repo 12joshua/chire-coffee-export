@@ -342,6 +342,8 @@
       if (!built) build();
       gview.hidden = false;
       gview.scrollTop = 0;
+      document.body.classList.add("gallery-open");
+      setNavH(); setTimeout(setNavH, 450); // again after the header's size transition
       requestAnimationFrame(function () { gview.classList.add("is-open"); });
       syncLock();
       $$("#navLinks a").forEach(function (a) { a.classList.toggle("is-active", a.hasAttribute("data-gallery-open")); });
@@ -351,12 +353,25 @@
     var closeView = function () {
       if (gview.hidden) return;
       gview.classList.remove("is-open");
+      document.body.classList.remove("gallery-open");
       document.title = baseTitle;
       $$("[data-gallery-open]").forEach(function (a) { a.classList.remove("is-active"); });
       setTimeout(function () { gview.hidden = true; syncLock(); }, 380);
     };
     var baseTitle = document.title;
-    var route = function () { if (location.hash === "#/gallery") openView(); else closeView(); };
+    // the gallery sits under the site header: keep its top padding equal to the header height
+    var setNavH = function () { if (nav) document.documentElement.style.setProperty("--navh", nav.offsetHeight + "px"); };
+    window.addEventListener("resize", function () { if (!gview.hidden) setNavH(); });
+    var route = function () {
+      if (location.hash === "#/gallery") return openView();
+      var wasOpen = !gview.hidden;
+      closeView();
+      // a header link (About, Origins…) clicked inside the gallery: go to that section once it closes
+      if (wasOpen && /^#[a-z]/i.test(location.hash)) {
+        var t = $(location.hash);
+        if (t) setTimeout(function () { t.scrollIntoView(); }, 400);
+      }
+    };
 
     $$("[data-gallery-open]").forEach(function (a) {
       a.addEventListener("click", function () { fromInside = true; });
