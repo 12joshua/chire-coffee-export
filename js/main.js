@@ -4,7 +4,7 @@
 
   // ---- Site config: edit contact details here ----
   var CONFIG = {
-    whatsapp: "251939341425", // international format, no "+" or leading 0
+    whatsapp: "251945950000", // international format, no "+" or leading 0
   };
 
   // ---- Coffee collection (origins × processes) ----

@@ -510,7 +510,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
 .footer__inner { display: grid; grid-template-columns: 1.4fr 2fr auto; gap: 40px; align-items: start; padding-bottom: 56px; border-bottom: 1px solid var(--line-dark); }
 .footer__tag { font-family: var(--serif); font-size: 22px; color: rgba(244, 238, 228, .7); margin: 20px 0 0; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 14px 32px; padding-top: 10px; }
-.footer__nav a { font-size: 14px; color: rgba(244, 238, 228, .7); transition: color .3s; }
+.footer__nav a { font-size: 14px; color: rgba(244, 238, 228, .7); transition: color .3s; padding: 6px 0; }
 .footer__nav a:hover { color: var(--gold-2); }
 .footer__social { display: flex; gap: 10px; }
 .footer__social a {
@@ -905,6 +905,9 @@ body.is-locked, body.menu-open { overflow: hidden; }
   .footer__social { grid-column: auto; }
   .pin text { font-size: 34px; }
   .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
+  .footer { padding-bottom: 96px; } /* keep the last line clear of the WhatsApp button */
+  .footer__nav { gap: 4px 26px; }
+  .footer__nav a { padding: 10px 0; }
   .brand__logo { height: 42px; }
   .eb-sep { display: none; }
   .eb-since { display: block; margin-top: 8px; }
