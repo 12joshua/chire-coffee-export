@@ -98,10 +98,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=10">
+  <link rel="stylesheet" href="css/styles.css?v=11">
   <script>document.documentElement.classList.add("js")</script>
   <script src="js/gallery-data.js?v=4" defer></script>
-  <script src="js/main.js?v=8" defer></script>
+  <script src="js/main.js?v=10" defer></script>
 </head>
 <body>
 
@@ -689,7 +689,23 @@
     <p class="lightbox__cap"></p>
   </dialog>
 
-  <a class="wa-float" href="https://wa.me/251945950000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <div class="wa-pick" id="waPick" role="dialog" aria-label="Choose a WhatsApp number" hidden>
+    <div class="wa-pick__head">
+      <p class="wa-pick__title">Chat on WhatsApp</p>
+      <p class="wa-pick__sub">Choose a number to start a chat.</p>
+    </div>
+    <a class="wa-pick__opt" href="https://wa.me/251945950000" target="_blank" rel="noopener">
+      <span class="wa-pick__ico"><svg><use href="#ico-wa"/></svg></span>
+      <span class="wa-pick__num">+251 945 950 000</span>
+      <svg class="wa-pick__go"><use href="#ico-arrow"/></svg>
+    </a>
+    <a class="wa-pick__opt" href="https://wa.me/251939341425" target="_blank" rel="noopener">
+      <span class="wa-pick__ico"><svg><use href="#ico-wa"/></svg></span>
+      <span class="wa-pick__num">+251 939 341 425</span>
+      <svg class="wa-pick__go"><use href="#ico-arrow"/></svg>
+    </a>
+  </div>
+  <a class="wa-float" href="https://wa.me/251945950000" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" aria-controls="waPick" aria-expanded="false">
     <svg><use href="#ico-wa"/></svg>
   </a>
 

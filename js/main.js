@@ -33,6 +33,22 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  // ---- Floating WhatsApp: choose between the two numbers ----
+  var waPick = $("#waPick");
+  var setPick = function (open) {
+    if (!waPick || !waFloat || waPick.hidden === !open) return;
+    waPick.hidden = !open;
+    waFloat.classList.toggle("is-open", open);
+    waFloat.setAttribute("aria-expanded", String(open));
+  };
+  if (waFloat && waPick) {
+    waFloat.addEventListener("click", function (e) { e.preventDefault(); setPick(waPick.hidden); });
+    waPick.querySelectorAll(".wa-pick__opt").forEach(function (a) { a.addEventListener("click", function () { setPick(false); }); });
+    document.addEventListener("click", function (e) { if (!waPick.hidden && !waPick.contains(e.target) && !waFloat.contains(e.target)) setPick(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !waPick.hidden) { setPick(false); waFloat.focus(); } });
+    window.addEventListener("scroll", function () { if (!waFloat.classList.contains("is-visible")) setPick(false); }, { passive: true });
+  }
+
   var drawer = $("#drawer");
   var lastFocus = null;
   var setMenu = function (open) {
@@ -210,6 +226,7 @@
             (d.hidden || []).forEach(function (k) { hide[k] = 1; });
             var ups = d.uploads.map(function (u) { return [u.sm, u.lg, u.w, u.h, u.cap || "", u.cat || "process"]; });
             GALLERY = ups.concat(BUILTIN.filter(function (g) { return !hide[g[1]]; }));
+            refreshHome(d.uploads, hide);
           }
           var cnt = $(".g-more__count");
           if (cnt) {
@@ -289,6 +306,30 @@
       openLightbox(homeList, i);
     });
   });
+
+  // newest admin uploads take the first home photo tiles (the film tile stays put);
+  // built-in photos fill the rest, minus any the admin has hidden
+  var homePhotos = shots.filter(function (a) { return !a.hasAttribute("data-video"); });
+  var homeBase = homePhotos.map(function (a) {
+    var img = $("img", a);
+    return { href: a.getAttribute("href"), src: img.getAttribute("src"), srcset: img.getAttribute("srcset"), alt: img.alt, cap: ($(".g-cap", a) || {}).textContent || "" };
+  });
+  function refreshHome(uploads, hide) {
+    var pool = uploads.filter(function (u) { return u.sm && u.lg; }).map(function (u) {
+      return { href: u.lg, src: u.sm, srcset: null, alt: u.cap || "Coffee at origin in Ethiopia", cap: u.cap || "" };
+    }).concat(homeBase.filter(function (b) { return !hide[b.href]; }));
+    homePhotos.forEach(function (a, k) {
+      var p = pool[k], i = shots.indexOf(a);
+      a.style.display = p ? "" : "none";
+      if (!p || a.getAttribute("href") === p.href) return;
+      var img = $("img", a), cap = $(".g-cap", a);
+      a.setAttribute("href", p.href);
+      if (p.srcset) img.setAttribute("srcset", p.srcset); else img.removeAttribute("srcset");
+      img.src = p.src; img.alt = p.alt;
+      if (cap) { cap.textContent = p.cap; cap.style.display = p.cap ? "" : "none"; }
+      homeList[i] = { src: p.href, video: false, poster: null, cap: p.cap };
+    });
+  }
 
   // home video tile: load + play only while on screen
   var motionOK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
