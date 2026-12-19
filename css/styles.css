@@ -235,6 +235,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 500; }
     radial-gradient(40% 40% at 10% 90%, rgba(201, 163, 106, .10), transparent 70%);
 }
 .hero__grid { z-index: 1; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 40px; flex: 1; }
+.hero__h1 > .eyebrow, .hero__h1 > .hero__title { display: block; }
 .hero__title .line { display: block; white-space: nowrap; }
 .hero__title {
   font-family: var(--serif); font-weight: 500;
